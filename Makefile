@@ -25,7 +25,7 @@ test:
 	uv run pytest
 
 data:
-	@echo "nothing to fetch yet"
+	uv run python -c "from pathlib import Path; from nowcast import market; d = Path('research/data/raw'); market.fetch_prices(d); market.fetch_fx(d)"
 
 all:
 	@echo "nothing to build yet"

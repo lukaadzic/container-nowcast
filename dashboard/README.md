@@ -6,4 +6,3 @@ Single-page results view (React, TypeScript, Vite, Plotly basic bundle). The bro
 - Dev server: `bun install && bun run dev` (from `dashboard/`).
 - Build: `bun run build`, preview with `bun run preview`.
 - Deploy: `vercel deploy --prod --yes` from `dashboard/` (project `container-nowcast`).
-- Copy `docs/figures/social-preview.png` to `public/social-preview.png` for the link preview.

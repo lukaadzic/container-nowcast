@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Chart, type Series } from "./Chart";
 import {
   carrierName,
+  configLabel,
   day,
   frac,
   month,
@@ -244,7 +245,7 @@ function AccuracySection({ d }: { d: Data }) {
         <table>
           <caption>
             Does dl beat the baselines? Diebold-Mariano test on pooled
-            squared-error differences (a small p-value with dl worse means the
+            absolute-error differences (a small p-value with dl worse means the
             baseline is better), and the share of carrier-quarters in which dl
             was closer to the reported value. Out of sample.
           </caption>
@@ -299,7 +300,13 @@ function AccuracySection({ d }: { d: Data }) {
 
 /* ---------- backtest ---------- */
 
-function BacktestSection({ b }: { b: Backtest }) {
+function BacktestSection({
+  b,
+  cutoffDays,
+}: {
+  b: Backtest;
+  cutoffDays: number | null;
+}) {
   const rows: [string, string][] = [
     ["Trades", String(b.n_trades)],
     ["Quarters", String(b.n_quarters)],
@@ -321,9 +328,11 @@ function BacktestSection({ b }: { b: Backtest }) {
       <h2 id="backtest-h">Pre-earnings backtest</h2>
       <p className="note">
         Long or short each carrier on the sign of its nowcast surprise against
-        the seasonal baseline, relative to an equal-weight basket of the other
-        carriers. Costs {b.assumptions.cost_bps_per_side} bps per side. Window:{" "}
-        {b.assumptions.window}. Trades entered {day(b.first_entry)} to exits{" "}
+        the seasonal baseline. Costs {b.assumptions.cost_bps_per_side} bps per side. Enter at the
+        first close after the cutoff
+        {cutoffDays !== null && ` (${cutoffDays} trading days before results)`},
+        exit at the first close after the results date, against an equal-weight
+        basket of the other carriers. Trades entered {day(b.first_entry)} to exits{" "}
         {day(b.last_exit)}.
       </p>
       <div className="scroll" tabIndex={0} role="region" aria-label="Backtest table">
@@ -408,8 +417,6 @@ function RobustnessSection({ r }: { r: Robustness }) {
           <thead>
             <tr>
               <th scope="col" rowSpan={2}>Configuration</th>
-              <th scope="col" rowSpan={2}>Cutoff (days)</th>
-              <th scope="col" rowSpan={2}>Lags</th>
               <th scope="col" rowSpan={2}>Quarters</th>
               <th scope="colgroup" colSpan={3}>Revenue MAPE</th>
               <th scope="colgroup" colSpan={3}>Rate MAPE</th>
@@ -430,12 +437,7 @@ function RobustnessSection({ r }: { r: Robustness }) {
           <tbody>
             {r.configs.map((c) => (
               <tr key={c.name}>
-                <th scope="row">
-                  {c.name}
-                  <span className="group">{c.group}</span>
-                </th>
-                <td>{c.cutoff_days}</td>
-                <td>{c.max_lag_periods}</td>
+                <th scope="row">{configLabel(c)}</th>
                 <td>{c.n_quarters}</td>
                 {MODELS.map((m) => (
                   <td key={"v" + m}>{num(c.revenue_mape[m], 1)}</td>
@@ -518,7 +520,13 @@ export function App() {
             <Models d={data} />
             <CarrierSection d={data} />
             <AccuracySection d={data} />
-            <BacktestSection b={data.backtest} />
+            <BacktestSection
+              b={data.backtest}
+              cutoffDays={
+                data.robustness?.configs.find((c) => c.name === "headline")
+                  ?.cutoff_days ?? null
+              }
+            />
             {data.robustness && <RobustnessSection r={data.robustness} />}
           </>
         )}

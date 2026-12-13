@@ -572,6 +572,13 @@ function Models({ d }: { d: Data }) {
 }
 
 const data = raw as unknown as Data;
+const worseThanNaive =
+  data.accuracy.revenue.models.dl.pooled.mape >
+  data.accuracy.revenue.models.naive.pooled.mape;
+const scrambledBetter =
+  data.robustness != null &&
+  data.robustness.placebo.dl_revenue_mape_p97_5 <
+    data.robustness.placebo.actual_dl_revenue_mape;
 
 export function App() {
   return (
@@ -581,11 +588,11 @@ export function App() {
         <h1>Freight-implied earnings</h1>
         <p className="lede">
           Can a public freight index, read a week before results, tell you what
-          Maersk, Hapag-Lloyd, COSCO and ZIM are about to report?{" "}
-          {data.accuracy.revenue.models.dl.pooled.mape >
-          data.accuracy.revenue.models.naive.pooled.mape
-            ? "Out of sample, it can't."
-            : "Out of sample, it can."}
+          Maersk, Hapag-Lloyd, COSCO and ZIM will report? Point in time, it
+          does {worseThanNaive ? "worse" : "better"} than repeating last quarter
+          {scrambledBetter &&
+            ", and scrambling the index makes it better. That second fact is the interesting one"}
+          .
         </p>
         <Verdict d={data} />
         <Manifest d={data} />

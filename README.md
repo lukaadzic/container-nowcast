@@ -1,6 +1,8 @@
 # Freight-implied earnings
 
-Can a public freight price index, read before results day, tell you what the listed container carriers are about to report, and can you trade it? This repo builds a point-in-time nowcast of Maersk, Hapag-Lloyd, COSCO and ZIM revenue, tests it out of sample against simple baselines, and backtests the surprise as a pre-earnings long/short trade.
+Can a public freight index, read a week before results, tell you what Maersk, Hapag-Lloyd, COSCO and ZIM will report? Point in time, it does worse than repeating last quarter, and scrambling the index makes it better. That second fact is the interesting one.
+
+This repo builds the nowcast with no look-ahead, tests it out of sample against simple baselines, backtests the surprise as a pre-earnings long/short trade, and then digs into why the index misleads.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/lukaadzic/freight-implied-earnings/ci.yml?branch=main&style=flat)](https://github.com/lukaadzic/freight-implied-earnings/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/lukaadzic/freight-implied-earnings?style=flat)](LICENSE) [![Python](https://img.shields.io/badge/python-3.12-blue?style=flat)](https://www.python.org/) [![Dashboard](https://img.shields.io/badge/dashboard-open-blue?style=flat)](https://freight-implied-earnings.vercel.app)
 

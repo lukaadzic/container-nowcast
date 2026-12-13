@@ -5,6 +5,7 @@ description = "Nowcasting container carrier revenue from weekly freight indices"
 license = "Apache-2.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "matplotlib>=3.11.2",
     "numpy",
     "pandas",
     "pyarrow",

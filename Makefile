@@ -1,0 +1,35 @@
+.DEFAULT_GOAL := help
+.PHONY: help install lint format test data all clean
+
+help:
+	@echo "install  sync the environment"
+	@echo "lint     ruff check and format check"
+	@echo "format   apply ruff fixes and formatting"
+	@echo "test     run the test suite"
+	@echo "data     fetch raw data"
+	@echo "all      rebuild every derived output"
+	@echo "clean    remove caches"
+
+install:
+	uv sync
+
+lint:
+	uv run ruff check .
+	uv run ruff format --check .
+
+format:
+	uv run ruff check --fix .
+	uv run ruff format .
+
+test:
+	uv run pytest
+
+data:
+	@echo "nothing to fetch yet"
+
+all:
+	@echo "nothing to build yet"
+
+clean:
+	rm -rf .pytest_cache .ruff_cache
+	find . -name __pycache__ -type d -not -path "./.venv/*" -prune -exec rm -rf {} +

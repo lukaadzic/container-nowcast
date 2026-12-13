@@ -57,6 +57,8 @@ _PANEL = {
     "report_date": "date",
     "cutoff_date": "date",
     "rate_per_teu_usd": "float",
+    "revenue_usd": "float",
+    "volume_teu": "float",
 }
 _NOWCASTS = {
     "carrier": "string",

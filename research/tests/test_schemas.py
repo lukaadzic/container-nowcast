@@ -36,7 +36,13 @@ def prices() -> pd.DataFrame:
 
 def panel(lags: int = 2) -> pd.DataFrame:
     df = frame(
-        carrier="ZIM", fiscal_period_end=DAY, report_date=DAY, cutoff_date=DAY, rate_per_teu_usd=1.0
+        carrier="ZIM",
+        fiscal_period_end=DAY,
+        report_date=DAY,
+        cutoff_date=DAY,
+        rate_per_teu_usd=1.0,
+        revenue_usd=1.0,
+        volume_teu=1.0,
     )
     return df.assign(**{f"freight_lag_{i}": 1.0 for i in range(lags)})
 

@@ -77,6 +77,7 @@ def fetch_fx(raw_dir: Path) -> None:
     out = Path(raw_dir) / "fx"
     out.mkdir(parents=True, exist_ok=True)
     for series, _ in FX_SERIES.values():
+        print(f"fetching {series} from FRED", flush=True)
         # FRED drops connections from custom User-Agents (tested), so urllib's default is used
         (out / f"{series}.csv").write_bytes(_get(_FRED.format(series=series), {}))
 

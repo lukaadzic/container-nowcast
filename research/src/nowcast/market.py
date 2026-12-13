@@ -29,7 +29,6 @@ LISTINGS = {
     "hapag-lloyd": ("HLAG.DE", "EUR"),
     "zim": ("ZIM", "USD"),
     "cosco": ("1919.HK", "HKD"),
-    "hmm": ("011200.KS", "KRW"),
 }
 # COSCO's Shanghai A share. The default is the H share, which has the longer daily history
 # (2005 vs 2007); pass `LISTINGS | {"cosco": COSCO_A}` to load_prices to use the A share.
@@ -39,7 +38,6 @@ COSCO_A = ("601919.SS", "CNY")
 FX_SERIES = {
     "DKK": ("DEXDNUS", True),
     "EUR": ("DEXUSEU", False),
-    "KRW": ("DEXKOUS", True),
     "CNY": ("DEXCHUS", True),
     "HKD": ("DEXHKUS", True),
 }

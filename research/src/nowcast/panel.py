@@ -60,3 +60,12 @@ def build_panel(
         *lag_columns,
     ]
     return validate_panel(df[columns].reset_index(drop=True))
+
+
+if __name__ == "__main__":
+    from nowcast import config
+
+    panel = build_panel(config.CUTOFF_DAYS, config.MAX_LAG_PERIODS)
+    config.DERIVED_DIR.mkdir(parents=True, exist_ok=True)
+    panel.to_parquet(config.DERIVED_DIR / "panel.parquet", index=False)
+    print(f"{len(panel)} rows")

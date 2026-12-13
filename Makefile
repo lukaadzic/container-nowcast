@@ -29,6 +29,7 @@ data:
 	uv run python -m nowcast.freight
 
 all:
+	uv run python -m nowcast.panel
 	uv run python -m nowcast.model
 	uv run python -m nowcast.evaluate
 	uv run python -m nowcast.backtest

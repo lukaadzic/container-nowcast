@@ -70,6 +70,7 @@ def main():
             "last_exit": backtest.exit_date.max().strftime("%Y-%m-%d"),
         },
         "robustness": read_json("robustness.json"),
+        "mechanism": read_json("mechanism.json"),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(compact(data), separators=(",", ":")) + "\n")

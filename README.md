@@ -107,7 +107,7 @@ Every parameter below was fixed before results were seen and is logged with its 
 
 ## Data sources and licenses
 
-- Company filings, entered by hand into `research/data/fundamentals/` with a source URL on every row: [SEC EDGAR](https://www.sec.gov/edgar) for ZIM, [HKEXnews](https://www.hkexnews.hk) for COSCO, [Hapag-Lloyd investor relations](https://www.hapag-lloyd.com/en/ir.html) for Hapag-Lloyd, and [filings.xbrl.org](https://filings.xbrl.org) (ESEF) for Maersk.
+- Company filings, entered by hand into `research/data/fundamentals/` with a source URL on every row: [SEC EDGAR](https://www.sec.gov/edgar) for ZIM, [HKEXnews](https://www.hkexnews.hk) for COSCO, Hapag-Lloyd's own quarterly and annual reports (linked per row in [hapag-lloyd.csv](research/data/fundamentals/hapag-lloyd.csv)), and [filings.xbrl.org](https://filings.xbrl.org) (ESEF) for Maersk.
 - BLS producer price index for deep sea freight, through [FRED and ALFRED](https://alfred.stlouisfed.org). It is a US government work in the public domain. FRED's terms apply to the API.
 - Yahoo Finance daily prices, fetched locally by `make data`. They are never committed or redistributed.
 - FRED H.10 daily exchange rates, fetched by `make data`.
@@ -116,7 +116,7 @@ The code is Apache-2.0. See [LICENSE](LICENSE).
 
 ## Limits
 
-- The sample is small: 90 carrier-quarters. Under the project's own rule, anything under 150 is a case study with intervals and no significance claims, and this should be read that way.
+- The sample is small: 90 carrier-quarters. Under the project's own rule, anything under 150 carrier-quarters is framed as a case study: the tests describe this sample and shouldn't be read as general evidence about freight indices or carriers.
 - The freight series is a monthly, contract-heavy index. Weekly spot indices (FBX, SCFI) can't be redistributed, so they are not used.
 - Maersk enters only from 2020 Q4.
 - COSCO revenue is on a group basis, not a liner segment.

@@ -44,6 +44,7 @@ def _read() -> dict:
         "backtest": pd.read_parquet(d / "backtest.parquet"),
         "accuracy": json.loads((d / "accuracy.json").read_text()),
         "summary": json.loads((d / "backtest_summary.json").read_text()),
+        "mechanism": json.loads((d / "mechanism.json").read_text()),
     }
 
 
@@ -163,6 +164,31 @@ def error_by_model(data, c):
     return fig
 
 
+def lead_lag(data, c):
+    by_k = data["mechanism"]["lead_lag"]["by_k"]["pooled"]
+    ks = sorted(int(k) for k in by_k)
+    rows = [by_k[str(k)] for k in ks]
+    peak = ks[max(range(len(ks)), key=lambda i: rows[i]["corr"])]
+    word = "trails" if peak < 0 else "leads" if peak > 0 else "moves with"
+    n = by_k[str(peak)]["n"]
+    fig = Figure(figsize=(7.2, 3.6))
+    _frame(fig, c, f"The freight index {word} the carriers",
+           "Correlation of the quarterly freight change with carriers' revenue-per-TEU change "
+           "k quarters later.\n"
+           f"Pooled over carriers, 95% bootstrap intervals, n = {n} at the peak.")  # fmt: skip
+    ax = fig.add_axes([LEFT, 0.2, RIGHT - LEFT + 0.06, 0.58])
+    for k, r in zip(ks, rows, strict=True):
+        ax.bar(k, r["corr"], width=0.6, color=c["accent"] if k == peak else c["band"])
+        ax.plot([k, k], [r["low"], r["high"]], color=c["muted"], lw=1)
+    ax.axhline(0, color=c["muted"], lw=0.8)
+    ax.set_xticks(ks, [f"{k:+d}" if k else "0" for k in ks])
+    ax.set_ylim(-1, 1)
+    _axis(ax, c)
+    ax.set_xlabel("k, quarters.  Negative: carriers move first.  Positive: freight moves first.",
+                  color=c["muted"], fontsize=8)  # fmt: skip
+    return fig
+
+
 def _cum_paths(book):
     """Cumulative net return by trade, plus a quarter-block bootstrap band of the same path.
 
@@ -229,6 +255,7 @@ FIGURES = {
     "nowcast-grid": nowcast_grid,
     "error-by-model": error_by_model,
     "backtest": backtest,
+    "lead-lag": lead_lag,
 }
 
 

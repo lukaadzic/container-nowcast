@@ -6,3 +6,14 @@ Every fixed parameter and exclusion is logged here, dated, before results are se
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-13 | Free public data only. No Bloomberg, WRDS, I/B/E/S or paid index data. | Licence terms don't allow it, and every number should be reproducible from a clean clone. |
+| 2026-12-13 | No analyst-consensus comparison. The earnings surprise is measured against a statistical expectation. | Free historical consensus data doesn't exist. |
+| 2026-12-13 | Primary freight series: BLS producer price index for deep-sea freight (monthly, via FRED/ALFRED). Exact series id fixed when the freight loader lands. | The only free freight series with 10+ years of history and clear reuse terms. SCFI and CCFI history is login-gated with no redistribution terms. |
+| 2026-12-13 | Weekly spot indices (Freightos FBX, SCFI) are added as the primary series only if the publisher grants written research terms before any model is fit. Otherwise they are not used. | Keeps the headline series fixed before results are seen. |
+| 2026-12-13 | Carriers: Maersk (Ocean segment), Hapag-Lloyd (Liner segment), ZIM (group), COSCO Shipping Holdings and HMM. COSCO and HMM stay only if quarterly volume is found in their own filings. | Quarterly revenue and volume disclosed in primary filings. |
+| 2026-12-13 | Excluded: Evergreen, Yang Ming, Wan Hai. | No quarterly volume disclosure found, and revenue is published monthly, so the quarter is mostly public before results. |
+| 2026-12-13 | Excluded: Matson. | About half of ocean revenue is Jones Act domestic trade not tied to spot rates, and volume is reported in FEU by service. |
+| 2026-12-13 | Excluded: OOIL. | Majority-owned and consolidated by COSCO Shipping Holdings, so it isn't an independent observation. |
+| 2026-12-13 | ZIM trades on or after 2026-02-16 are excluded from the backtest. Its fundamentals stay in the forecast evaluation. | Hapag-Lloyd agreed to acquire ZIM for USD 35.00 per share in cash, so the share price tracks the deal, not earnings. |
+| 2026-12-13 | If the sample has fewer than 150 carrier-quarters, results are reported as a case study with intervals and no significance claims. | Small samples can't support significance tests honestly. |
+| 2026-12-13 | Volumes reported in FFE are converted to TEU at 2 TEU per FFE. | Standard industry convention. |

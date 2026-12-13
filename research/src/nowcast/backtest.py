@@ -13,7 +13,8 @@ from nowcast.schemas import validate_backtest
 
 __all__ = ["summarize", "trades"]
 
-# docs/decisions.md: ZIM trades on or after 2026-02-16 are excluded (Hapag-Lloyd cash offer).
+# docs/decisions.md: ZIM trades on or after 2026-02-16 are excluded (Hapag-Lloyd cash offer),
+# as trades and as a benchmark peer.
 ZIM_DEAL_DATE = pd.Timestamp("2026-02-16")
 KEYS = ["carrier", "fiscal_period_end"]
 
@@ -38,6 +39,7 @@ def _benchmark(book: pd.DataFrame, prices: pd.DataFrame) -> pd.Series:
     peers = pd.DataFrame({"peer": prices["carrier"].unique()})
     others = book[[*KEYS, "entry_date", "exit_date"]].merge(peers, how="cross")
     others = others[others["carrier"] != others["peer"]]
+    others = others[(others["peer"] != "zim") | (others["entry_date"] < ZIM_DEAL_DATE)]
     quotes = prices.rename(columns={"carrier": "peer"})[["peer", "date", "adj_close_usd"]]
     for day in ("entry", "exit"):
         asof = quotes.rename(columns={"date": f"{day}_quote", "adj_close_usd": f"{day}_px"})

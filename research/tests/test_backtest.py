@@ -145,6 +145,19 @@ def test_zim_excluded_from_deal_date(cutoff, kept):
     assert (not backtest.trades(nowcasts, panel, prices).empty) is kept
 
 
+def test_zim_not_a_peer_after_deal_date():
+    nowcasts, panel = make_inputs([("a", 100.0, 110.0, "2026-02-13", "2026-02-19")])  # entry 02-16
+    days = pd.bdate_range("2026-02-09", "2026-02-24").strftime("%Y-%m-%d")
+    exit_day = "2026-02-20"
+    prices = make_prices(
+        a=dict.fromkeys(days, 10.0),
+        b={d: 22.0 if d >= exit_day else 20.0 for d in days},
+        zim=dict.fromkeys(days, 10.0),
+    )
+    # b +10%; zim 0% would pull the basket to +5%
+    assert backtest.trades(nowcasts, panel, prices)["gross_ret"].iloc[0] == pytest.approx(-0.10)
+
+
 def test_bootstrap_deterministic_for_fixed_seed():
     rng = np.random.default_rng(1)
     quarters = pd.to_datetime(["2024-03-31", "2024-06-30", "2024-09-30", "2024-12-31"] * 3)

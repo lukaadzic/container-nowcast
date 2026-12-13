@@ -35,6 +35,7 @@ all:
 	uv run python -m nowcast.evaluate
 	uv run python -m nowcast.backtest
 	uv run python -m nowcast.robustness
+	uv run python -m nowcast.mechanism
 
 figures:
 	uv run python -m nowcast.figures

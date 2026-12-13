@@ -45,10 +45,10 @@ def test_load_fx_inverts_per_usd_series_and_keeps_usd_per_unit_series(tmp_path):
 
 
 def test_load_fx_drops_missing_markers_without_filling(tmp_path):
-    write_fx(tmp_path, DEXKOUS="2025-03-03,1000\n2025-03-04,.\n2025-03-05,2000\n")
-    krw = market.load_fx(tmp_path).query("currency == 'KRW'")
-    assert list(krw["date"]) == [pd.Timestamp("2025-03-03"), pd.Timestamp("2025-03-05")]
-    assert not krw["usd_per_unit"].isna().any()
+    write_fx(tmp_path, DEXHKUS="2025-03-03,7.8\n2025-03-04,.\n2025-03-05,7.9\n")
+    hkd = market.load_fx(tmp_path).query("currency == 'HKD'")
+    assert list(hkd["date"]) == [pd.Timestamp("2025-03-03"), pd.Timestamp("2025-03-05")]
+    assert not hkd["usd_per_unit"].isna().any()
 
 
 def test_load_prices_converts_same_day_and_falls_back_to_earlier_fx_only(tmp_path):
@@ -70,9 +70,9 @@ def test_load_prices_drops_days_before_first_fx_rather_than_using_a_later_one(tm
 
 def test_load_prices_uses_local_trading_date_and_skips_missing_closes(tmp_path):
     write_fx(tmp_path)
-    # Korean session opens 00:00 UTC; the local date is the same day, and a null close is dropped
-    write_prices(tmp_path, "011200.KS", [100.0, None, 300.0], offset=9 * 3600)
-    out = market.load_prices(tmp_path, market.load_fx(tmp_path), {"hmm": ("011200.KS", "KRW")})
+    # HK is UTC+8, so bars stamped the previous UTC day map to the local date; null closes drop
+    write_prices(tmp_path, "1919.HK", [100.0, None, 300.0], offset=8 * 3600)
+    out = market.load_prices(tmp_path, market.load_fx(tmp_path), {"cosco": ("1919.HK", "HKD")})
     assert list(out["date"]) == [pd.Timestamp("2025-03-03"), pd.Timestamp("2025-03-05")]
 
 

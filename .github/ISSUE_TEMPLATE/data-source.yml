@@ -1,0 +1,51 @@
+name: Data source
+description: Suggest a free public freight series or a carrier filing source.
+labels: [data]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Source name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Licence or terms link
+      description: Link to the page that says whether the data can be reused and redistributed.
+    validations:
+      required: true
+  - type: input
+    id: frequency
+    attributes:
+      label: Frequency
+      description: Weekly, monthly, quarterly.
+    validations:
+      required: true
+  - type: input
+    id: history
+    attributes:
+      label: History starts
+      description: First date with data.
+    validations:
+      required: true
+  - type: input
+    id: lag
+    attributes:
+      label: Publication lag
+      description: How long after the period ends a value becomes public, and whether past values get revised.
+    validations:
+      required: true
+  - type: textarea
+    id: download
+    attributes:
+      label: How to download by script
+      description: A direct URL or API call that works without a login or manual step.
+    validations:
+      required: true

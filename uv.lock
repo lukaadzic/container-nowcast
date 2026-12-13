@@ -24,6 +24,7 @@ dependencies = [
     { name = "numpy" },
     { name = "pandas" },
     { name = "pyarrow" },
+    { name = "scipy" },
     { name = "statsmodels" },
 ]
 
@@ -38,6 +39,7 @@ requires-dist = [
     { name = "numpy" },
     { name = "pandas" },
     { name = "pyarrow" },
+    { name = "scipy", specifier = ">=1.18.1" },
     { name = "statsmodels" },
 ]
 

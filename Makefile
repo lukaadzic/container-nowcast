@@ -30,6 +30,8 @@ data:
 
 all:
 	uv run python -m nowcast.model
+	uv run python -m nowcast.evaluate
+	uv run python -m nowcast.backtest
 
 clean:
 	rm -rf .pytest_cache .ruff_cache

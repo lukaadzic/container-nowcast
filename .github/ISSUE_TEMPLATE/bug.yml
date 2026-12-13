@@ -1,0 +1,31 @@
+name: Bug report
+description: Something produces a wrong number, fails, or leaks future information.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you got. Paste the error or the wrong output.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Commands from a clean clone, for example `uv sync`, `make data`, `make test`.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, and the commit hash you ran.
+    validations:
+      required: true
+  - type: checkboxes
+    id: lookahead
+    attributes:
+      label: Point-in-time
+      options:
+        - label: This might be a lookahead problem (a value used before its publication date).

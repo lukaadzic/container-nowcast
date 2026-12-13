@@ -1,8 +1,8 @@
-# Data inventory (Task 0)
+# Data inventory
 
-Written 2026-12-13 for the T0 gate in `PLAN.md` section 5. Free-data-only scope (no Bloomberg, WRDS, I/B/E/S; no consensus).
+Written 2026-12-13 as the data feasibility check, before any code. Decisions taken from it are in [decisions.md](decisions.md). Free-data-only scope (no Bloomberg, WRDS, I/B/E/S; no consensus).
 
-Rules used: every claim carries a link; anything I could not confirm is marked **unverified** with what I tried. Missing stays missing. Nothing was logged into, nothing paid was downloaded. Where a number comes only from a news article or aggregator and not the filing, it is marked "secondary". Figures quoted are spot checks of the latest quarters, not a full history (T2 builds that).
+Rules used: every claim carries a link; anything I could not confirm is marked **unverified** with what I tried. Missing stays missing. Nothing was logged into, nothing paid was downloaded. Where a number comes only from a news article or aggregator and not the filing, it is marked "secondary". Figures quoted are spot checks of the latest quarters, not a full history (the fundamentals CSVs build that).
 
 Date of research: 2026-12-13 (data through 2026-12-11).
 
@@ -126,7 +126,7 @@ Currency amounts in local currency as filed. USD conversion is T2's job (section
 
 ### 2.9 COSCO Shipping Holdings
 
-1. Listed on SSE (601919) and HKEX (1919). Still listed. Which is "primary" is a Luka decision; the SSE A share is the larger float and CNY-quoted, the H share is HKD ([FreightWaves](https://www.freightwaves.com/news/cosco-profit-rockets-81-as-ocean-freight-revenue-climbs-in-q3) gives the ticker 601919.SS).
+1. Listed on SSE (601919) and HKEX (1919). Still listed. Which listing to use was an open choice (the H share was picked, see decisions.md); the SSE A share is the larger float and CNY-quoted, the H share is HKD ([FreightWaves](https://www.freightwaves.com/news/cosco-profit-rockets-81-as-ocean-freight-revenue-climbs-in-q3) gives the ticker 601919.SS).
 2. Quarterly (unaudited Q3 reports; Q3 2025 on 30 Oct 2025, Q3 2026 around 9 Nov 2026 per FreightWaves date). Count unverified. Prices: A share from 2007-06-25, H share from 2005-06-29 (Yahoo).
 3. Volume: container shipping segment Q3 2026 7.21m TEU (+4.46%); 9M 2025 20.18m TEU (+6.01%) ([FreightWaves](https://www.freightwaves.com/news/cosco-profit-rockets-81-as-ocean-freight-revenue-climbs-in-q3), [Baird](https://www.bairdmaritime.com/shipping/boxships/cosco-shipping-holdings-reports-drop-in-q3-net-profit-as-freight-rates-fall)). Primary HKEX filing not opened; a Q3 2025 single-quarter TEU figure is **unverified**.
 4. Revenue basis: Q3 2026 container segment about USD 10.98bn vs group about USD 11.34bn (FreightWaves), about 97%. Group Q3 2025 CNY 58.50bn. Group includes terminals (the Q3 2025 terminal line was CNY 3.31bn on 8.76m TEU; secondary) and other items. One search summary gave segment revenue above group revenue for Q3 2025, which cannot be right; segment-level figures for 2025 are unverified. Recommend **segment**.
@@ -173,9 +173,9 @@ Key column is "free history by script + redistribution". Result: **no index in t
 | Freightos FBX (Baltic) | now daily; weekly from April 2018, daily from Feb 2021 (secondary); Baltic lists data from 2016 | 2016 per Baltic product page (secondary) | **Partly, unverified.** FBX page says "some FBX metrics are free", exports are paid, but also says "download csv files or png charts" and journalists can request CSV by email. Bulk script endpoint not found (my guess at `/api/lane/FBX01` returned the website HTML) | not stated | Not stated; Baltic's data policy says licensed use only, redistribution only as the tier allows | [Freightos FBX](https://www.freightos.com/enterprise/terminal/freightos-baltic-index-global-container-pricing-index/), [Baltic launch note](https://www.balticexchange.com/en/news-and-events/news/member-news/2018/freightos-balticglobalcontainerindexnowavailable.html), [Baltic data policy](https://www.balticexchange.com/en/site-services/data-policy.html) |
 | Xeneta XSI | daily short-term index; monthly public long-term indices | public monthly reports from at least May 2019 | **No.** History on request (index@xeneta.com) or via registration | daily | "Xeneta Shipping Index by Compass" attribution requested; terms not read | [Xeneta XSI](https://www.xeneta.com/xsi), [public monthly report](https://www.xeneta.com/news/xeneta-unveils-xsi-public-indices-monthly-report) |
 
-Not checked: Ningbo NCFI, Harpex, Trading Economics/Investing.com re-hosting of SCFI (their licences were not read). If the project needs a 10+ year free weekly series, this is the open item Luka must decide: ask SSE (sales@sse.net.cn) for terms, or accept a short self-built forward series.
+Not checked: Ningbo NCFI, Harpex, Trading Economics/Investing.com re-hosting of SCFI (their licences were not read). If the project needs a 10+ year free weekly series, the options are asking SSE for terms or building a short forward series; the project used the monthly BLS PPI instead (see decisions.md).
 
-## 4. Monthly revenue disclosure (open question 8)
+## 4. Monthly revenue disclosure
 
 Taiwan: Evergreen, Yang Ming and Wan Hai publish monthly revenue on the TWSE page (section 2.5 to 2.7), with a 10th-of-next-month deadline per the [Taipei City table](https://www.laws.taipei.gov.tw/lawatt/SLaw/138096/03110209090027-002.pdf). Other six carriers: none found. TWSE's OpenAPI gives the current month for all listed firms ([endpoint](https://openapi.twse.com.tw/v1/opendata/t187ap05_L)); history must be taken from MOPS or the company pages, not tested.
 
@@ -198,17 +198,17 @@ ECB reference rates are free in CSV (`data-api.ecb.europa.eu/service/data/EXR/D.
 
 ## 6. Preliminary pass/fail
 
-| Check (PLAN.md section 5) | Result | Evidence |
+| Check | Result | Evidence |
 | --- | --- | --- |
 | Freight index, weekly, 10+ years, **free** | **Not met / unresolved.** SCFI (2009) and CCFI (1998) exist long enough, but no free scriptable redistributable history found. Redistribution rights unknown. | section 3 |
 | Carriers with quarterly revenue and volume (need 6) | **Confirmed 4 to 6, depends on definitions.** Confirmed from primary filings: Maersk, Hapag-Lloyd, ZIM, Matson (containers, not TEU). Secondary only: COSCO, HMM. None found: Evergreen, Yang Ming, Wan Hai. | section 2 |
 | Prices, free daily adjusted, 6+ carriers | **Technically met, licence unclear.** Yahoo returned adjusted daily series for all nine (HLAG from 2015, ZIM from 2021). Stooq not scriptable. Redistribution not allowed or unverified, so prices stay gitignored. | section 2.10 |
 | Sample 150 carrier-quarters | **Unverified.** 150 / 9 carriers is about 17 quarters each (Q3 2022 to Q3 2026 is 17). ZIM has at most about 22 quarters since its Jan 2021 listing. Real counts not taken. If only 4 to 6 carriers have volume, 150 is unlikely. | arithmetic only |
 
-## 7. Cut candidates (facts only, decision is Luka's)
+## 7. Cut candidates (facts only; decisions are in decisions.md)
 
 - **ZIM**: signed cash takeover at USD 35.00/share, close targeted Q1 2027; pre-2021 history does not exist (NYSE listing 2021).
-- **Evergreen, Yang Ming, Wan Hai**: no quarterly TEU or liner-segment revenue found; monthly revenue published by the 10th (open question 8).
+- **Evergreen, Yang Ming, Wan Hai**: no quarterly TEU or liner-segment revenue found; monthly revenue published by the 10th (section 4).
 - **HMM**: volume only from a secondary source; IR page unreachable; state-lender-controlled holdings per 2024 reporting.
 - **COSCO**: two listings, quarterly TEU only from secondary sources.
 - **Hapag-Lloyd**: reported free float 3.6% (unverified), thin trading likely.

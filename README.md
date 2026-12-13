@@ -84,11 +84,11 @@ make figures   # render docs/figures
 make test
 ```
 
-The derived outputs are committed in `research/data/derived/`, so `make test` and `make figures` work without fetching anything.
+`make data` usually takes a few minutes; FRED's CSV endpoint is sometimes much slower, and the fetch prints each series so you can see it moving. The derived outputs are committed in `research/data/derived/`, so `make test` and `make figures` work without fetching anything.
 
 ## Method
 
-Every parameter below was fixed before results were seen and is logged with its reason in [docs/decisions.md](docs/decisions.md).
+Every parameter below was fixed before results were seen and is logged with its reason in [docs/decisions.md](docs/decisions.md). The git history shows the order: the parameter commits land before the first model run.
 
 **Point-in-time rule.** Features join on publication date, never observation date. Freight values come from ALFRED first-release vintages (series `PCU483111483111`, from 2015-04), so later revisions can't leak in. The forecast cutoff is 5 trading days before each carrier's results date. Cutoff, lags and freight series are in [decisions](docs/decisions.md).
 
@@ -121,7 +121,7 @@ The code is Apache-2.0. See [LICENSE](LICENSE).
 - Maersk enters only from 2020 Q4.
 - COSCO revenue is on a group basis, not a liner segment.
 - HMM is excluded.
-- Yahoo prices re-fetched later differ by float noise of about 1e-6, so the backtest reproduces to within that, not bit for bit.
+- Yahoo prices re-fetched later differ by float noise of about 1e-6, so the backtest reproduces to within that, not bit for bit. The backtest SVGs shift in the 6th decimal of their coordinates for the same reason; every other output is byte-identical.
 - There are no analyst consensus estimates, because that data is licensed. The surprise is measured against a statistical expectation, not the market's.
 
 Across all 11 configurations, `dl` is less accurate than naive in every one, with revenue MAPE of 30.3% to 44.4% against 12.1% to 16.7%. The backtest hit rate ranges from 40% to 61% across them, and the bootstrap interval for the mean net return spans zero in each.

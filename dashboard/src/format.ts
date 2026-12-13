@@ -40,3 +40,18 @@ export const month = (iso: string) =>
 
 export const day = (iso: string) =>
   `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+
+const CONFIG_LABELS: Record<string, string> = {
+  headline: "Headline (cutoff 5, lags 6)",
+  cutoff_1: "Cutoff 1 day",
+  cutoff_2: "Cutoff 2 days",
+  cutoff_10: "Cutoff 10 days",
+  lags_3: "3 monthly lags",
+  lags_9: "9 monthly lags",
+  ex_2020_2022: "Scored without 2020\u20132022",
+};
+
+export const configLabel = ({ name }: { name: string }) =>
+  name.startsWith("leave_out_")
+    ? "Without " + carrierName(name.slice("leave_out_".length))
+    : (CONFIG_LABELS[name] ?? name);

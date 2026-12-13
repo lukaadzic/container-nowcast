@@ -29,7 +29,7 @@ data:
 	uv run python -m nowcast.freight
 
 all:
-	@echo "nothing to build yet"
+	uv run python -m nowcast.model
 
 clean:
 	rm -rf .pytest_cache .ruff_cache

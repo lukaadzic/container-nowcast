@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install lint format test data all clean
+.PHONY: help install lint format test data all figures clean
 
 help:
 	@echo "install  sync the environment"
@@ -8,6 +8,7 @@ help:
 	@echo "test     run the test suite"
 	@echo "data     fetch raw data"
 	@echo "all      rebuild every derived output"
+	@echo "figures  render docs/figures from the derived outputs"
 	@echo "clean    remove caches"
 
 install:
@@ -33,6 +34,9 @@ all:
 	uv run python -m nowcast.model
 	uv run python -m nowcast.evaluate
 	uv run python -m nowcast.backtest
+
+figures:
+	uv run python -m nowcast.figures
 
 clean:
 	rm -rf .pytest_cache .ruff_cache

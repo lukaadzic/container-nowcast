@@ -26,6 +26,7 @@ test:
 
 data:
 	uv run python -c "from pathlib import Path; from nowcast import market; d = Path('research/data/raw'); market.fetch_prices(d); market.fetch_fx(d)"
+	uv run python -m nowcast.freight
 
 all:
 	@echo "nothing to build yet"

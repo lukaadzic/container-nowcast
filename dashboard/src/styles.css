@@ -251,6 +251,51 @@ dd {
   color: var(--muted);
 }
 
+/* lead-lag bars */
+.bars {
+  max-width: 560px;
+  margin: 24px 0 32px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 3.5rem;
+  align-items: center;
+  gap: 12px;
+  height: 26px;
+  color: var(--muted);
+}
+
+.track {
+  position: relative;
+  height: 14px;
+  background: linear-gradient(var(--muted), var(--muted)) 50% 0 / 1px 100% no-repeat;
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--rule);
+}
+
+.peak {
+  color: var(--fg);
+}
+
+.peak .bar {
+  background: var(--accent);
+}
+
+.v {
+  text-align: right;
+}
+
 /* charts */
 figure {
   margin: 32px 0 0;

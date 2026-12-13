@@ -16,6 +16,7 @@ import {
 } from "./format";
 import type {
   Backtest,
+  Mechanism,
   Data,
   Metric,
   Model,
@@ -371,6 +372,81 @@ function AccuracySection({ d }: { d: Data }) {
   );
 }
 
+/* ---------- mechanism ---------- */
+
+function MechanismSection({ m, dlMape }: { m: Mechanism; dlMape: number }) {
+  const pooled = m.lead_lag.by_k.pooled;
+  const ks = Object.keys(pooled).map(Number).sort((a, b) => a - b);
+  const peakOf = (by: Record<string, { corr: number }>) =>
+    ks.reduce((best, k) => (by[k].corr > by[best].corr ? k : best), ks[0]);
+  const peak = peakOf(pooled);
+  const carriers = Object.keys(m.lead_lag.by_k).filter((c) => c !== "pooled");
+  const allSame = carriers.every((c) => peakOf(m.lead_lag.by_k[c]) === peak);
+  const p = pooled[peak];
+  const r = m.rematch;
+  const pt = m.pass_through.by_carrier;
+  const hl = (c: string) => pt[c]?.half_life_quarters;
+  return (
+    <section aria-labelledby="mechanism-h">
+      <Head id="mechanism-h" meta={`n = ${p.n} at the peak`}>
+        Why the index misleads
+      </Head>
+      <p className="note">
+        A second study, with its tests and expected results logged before any
+        of its code ran. Correlation of the quarterly freight change with
+        carriers' revenue-per-TEU change k quarters later. Negative k: carriers
+        move first.
+      </p>
+      <ol className="bars" aria-label="Correlation by lead or lag">
+        {ks.map((k) => {
+          const c = pooled[k].corr;
+          return (
+            <li key={k} className={k === peak ? "peak" : undefined}>
+              <span className="k">{k > 0 ? `+${k}` : k}</span>
+              <span className="track">
+                <span
+                  className="bar"
+                  style={{
+                    left: `${50 + Math.min(c, 0) * 50}%`,
+                    width: `${Math.abs(c) * 50}%`,
+                  }}
+                />
+              </span>
+              <span className="v">{num(c, 2)}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <dl>
+        <dt>Lag</dt>
+        <dd>
+          The index lines up best with what carriers reported{" "}
+          {Math.abs(peak)} quarter{Math.abs(peak) === 1 ? "" : "s"}{" "}
+          {peak < 0 ? "earlier" : "later"}: correlation {num(p.corr, 2)}, 95%
+          interval {num(p.low, 2)} to {num(p.high, 2)}
+          {allSame && ", and every carrier peaks at the same lag"}.
+        </dd>
+        <dt>Rematch</dt>
+        <dd>
+          Predicting the change from last quarter's actual cuts revenue error
+          from {pct(dlMape)} to {pct(r.dl_chg.revenue_mape)}, still worse than{" "}
+          {pct(r.naive_same_quarters.revenue_mape)} for repeating last quarter
+          (Diebold-Mariano {pText(r.dm_vs_naive.p_value)}, {r.dm_vs_naive.n}{" "}
+          quarters).
+        </dd>
+        <dt>Speed</dt>
+        <dd>
+          Half-life of a freight move: Maersk{" "}
+          {hl("maersk") != null ? `${num(hl("maersk")!, 1)} quarters` : "not identified"},
+          ZIM {hl("zim") != null ? `${num(hl("zim")!, 1)} quarters` : "not identified"}.
+          The direction fits Maersk's heavier contract book, but the intervals
+          are too wide to call it.
+        </dd>
+      </dl>
+    </section>
+  );
+}
+
 /* ---------- backtest ---------- */
 
 function BacktestSection({
@@ -601,6 +677,10 @@ export function App() {
         <Models d={data} />
         <CarrierSection d={data} />
         <AccuracySection d={data} />
+        <MechanismSection
+          m={data.mechanism}
+          dlMape={data.accuracy.revenue.models.dl.pooled.mape}
+        />
         <BacktestSection
           b={data.backtest}
           cutoffDays={

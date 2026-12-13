@@ -96,4 +96,27 @@ export interface Data {
   accuracy: { revenue: MetricAccuracy; rate_per_teu: MetricAccuracy };
   backtest: Backtest;
   robustness: Robustness | null;
+  mechanism: Mechanism;
+}
+
+export interface Corr {
+  corr: number;
+  low: number;
+  high: number;
+  n: number;
+}
+
+export interface Mechanism {
+  lead_lag: { by_k: Record<string, Record<string, Corr>> };
+  pass_through: {
+    by_carrier: Record<
+      string,
+      { b: number; lambda: number; lambda_se: number; half_life_quarters: number | null; n: number }
+    >;
+  };
+  rematch: {
+    dl_chg: { revenue_mape: number; n: number };
+    naive_same_quarters: { revenue_mape: number };
+    dm_vs_naive: { p_value: number; n: number };
+  };
 }

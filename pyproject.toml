@@ -1,5 +1,5 @@
 [project]
-name = "container-nowcast"
+name = "freight-implied-earnings"
 version = "0.1.0"
 description = "Nowcasting container carrier revenue from weekly freight indices"
 license = "Apache-2.0"

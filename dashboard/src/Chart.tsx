@@ -90,7 +90,7 @@ export function Chart({
         paper_bgcolor: "rgba(0,0,0,0)",
         plot_bgcolor: "rgba(0,0,0,0)",
         font: {
-          family: token(css, "--font"),
+          family: token(css, "--mono"),
           size: 12,
           color: token(css, "--muted"),
         },

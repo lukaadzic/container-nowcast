@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Chart, type Series } from "./Chart";
 import raw from "./data.json";
 import {
@@ -12,6 +12,7 @@ import {
   pText,
   pval,
   sentence,
+  ticker,
 } from "./format";
 import type {
   Backtest,
@@ -38,32 +39,98 @@ const SERIES_NAME: Record<Model, string> = {
 
 const lowest = (values: number[]) => Math.min(...values);
 
-/* ---------- finding ---------- */
+/* ---------- masthead ---------- */
 
-function Finding({ d }: { d: Data }) {
+function Verdict({ d }: { d: Data }) {
   const rev = d.accuracy.revenue;
   const m = (k: Model) => rev.models[k].pooled.mape;
   const dm = rev.dm.naive.pooled;
   const bt = d.backtest;
   const { low, high } = bt.boot_ci95_net_ret;
-  const worse = m("dl") > m("naive");
-  const spansZero = low < 0 && high > 0;
-  const names = d.sample.carriers.map(carrierName).join(", ");
+  const configs = d.robustness?.configs ?? [];
+  const naiveWins = configs.filter(
+    (c) => c.revenue_mape.dl > c.revenue_mape.naive,
+  ).length;
   return (
-    <p className="finding">
-      Out of sample, across {rev.models.dl.pooled.n} carrier-quarters ({names};
-      fiscal periods {month(d.sample.first_fiscal_period_end)} to{" "}
-      {month(d.sample.last_fiscal_period_end)}), the freight-based model (dl)
-      has a pooled revenue MAPE of {pct(m("dl"))}, against {pct(m("naive"))} for
-      the naive last-quarter baseline and {pct(m("seasonal"))} for the seasonal
-      baseline. It {worse ? "loses to" : "beats"} the naive baseline
-      (Diebold-Mariano {pText(dm.p_value)}, {dm.n} quarters). The pre-earnings
-      backtest made {bt.n_trades} trades with a hit rate of{" "}
-      {frac(bt.hit_rate.value, 0)} and a mean net return of{" "}
-      {frac(bt.mean_net_ret.value)} per trade; the 95% bootstrap interval runs
-      from {frac(low)} to {frac(high)}
-      {spansZero ? " and includes zero" : " and excludes zero"}.
-    </p>
+    <div className="verdict">
+      <div>
+        <p className="label">Revenue error, freight model</p>
+        <p className="big accent">{pct(m("dl"))}</p>
+        <p className="sub">
+          against {pct(m("naive"))} for repeating last quarter. Diebold-Mariano{" "}
+          {pText(dm.p_value)}, {dm.n} quarters.
+        </p>
+      </div>
+      <div>
+        <p className="label">Pre-earnings trade, net</p>
+        <p className="big">{frac(bt.mean_net_ret.value)}</p>
+        <p className="sub">
+          mean per trade over {bt.n_trades} trades. 95% interval {frac(low)} to{" "}
+          {frac(high)}.
+        </p>
+      </div>
+      {configs.length > 0 && (
+        <div>
+          <p className="label">Robustness</p>
+          <p className="big">
+            {naiveWins}/{configs.length}
+          </p>
+          <p className="sub">specifications where last quarter still wins.</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Manifest({ d }: { d: Data }) {
+  const cutoff = d.robustness?.configs.find((c) => c.name === "headline")
+    ?.cutoff_days;
+  const rows: [string, ReactNode][] = [
+    [
+      "Carriers",
+      d.sample.carriers.map((id, i) => (
+        <span key={id}>
+          {i > 0 && " · "}
+          {carrierName(id)} <span className="ticker">{ticker(id)}</span>
+        </span>
+      )),
+    ],
+    [
+      "Sample",
+      `${month(d.sample.first_fiscal_period_end)} to ${month(d.sample.last_fiscal_period_end)}, ${d.sample.n} carrier-quarters`,
+    ],
+    ["Input", "BLS deep-sea freight PPI, first-release vintages"],
+    ...(cutoff != null
+      ? [["Cutoff", `${cutoff} trading days before results`] as [string, ReactNode]]
+      : []),
+    ["Costs", `${d.backtest.assumptions.cost_bps_per_side} bps per side`],
+  ];
+  return (
+    <dl className="manifest">
+      {rows.map(([k, v]) => (
+        <div key={k}>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Head({
+  id,
+  children,
+  meta,
+}: {
+  id: string;
+  children: string;
+  meta?: string;
+}) {
+  return (
+    <div className="head">
+      <h2 id={id}>{children}</h2>
+      {meta && <span className="meta">{meta}</span>}
+    </div>
   );
 }
 
@@ -97,7 +164,9 @@ function CarrierSection({ d }: { d: Data }) {
 
   return (
     <section aria-labelledby="carriers-h">
-      <h2 id="carriers-h">Actual vs nowcast by carrier</h2>
+      <Head id="carriers-h" meta={`${n} quarters out of sample`}>
+        Actual against nowcast, by carrier
+      </Head>
       <div className="tabs" role="group" aria-label="Carrier">
         {d.carriers.map((x) => (
           <button
@@ -107,6 +176,7 @@ function CarrierSection({ d }: { d: Data }) {
             onClick={() => setId(x.id)}
           >
             {carrierName(x.id)}
+            <span className="ticker">{ticker(x.id)}</span>
           </button>
         ))}
       </div>
@@ -189,7 +259,9 @@ function AccuracySection({ d }: { d: Data }) {
   const { revenue, rate_per_teu: rate } = d.accuracy;
   return (
     <section aria-labelledby="accuracy-h">
-      <h2 id="accuracy-h">Forecast accuracy</h2>
+      <Head id="accuracy-h" meta={`n = ${revenue.models.dl.pooled.n}`}>
+        Forecast accuracy
+      </Head>
       <div className="scroll" tabIndex={0} role="region" aria-label="Accuracy table">
         <table>
           <caption>
@@ -326,7 +398,9 @@ function BacktestSection({
   ];
   return (
     <section aria-labelledby="backtest-h">
-      <h2 id="backtest-h">Pre-earnings backtest</h2>
+      <Head id="backtest-h" meta={`${b.n_trades} trades`}>
+        Pre-earnings backtest
+      </Head>
       <p className="note">
         Long or short each carrier on the sign of its nowcast surprise against
         the seasonal baseline. Costs {b.assumptions.cost_bps_per_side} bps per side. Enter at the
@@ -406,7 +480,12 @@ function RobustnessSection({ r }: { r: Robustness }) {
   );
   return (
     <section aria-labelledby="robust-h">
-      <h2 id="robust-h">Robustness</h2>
+      <Head
+        id="robust-h"
+        meta={`${r.configs.length} specifications, ${r.placebo.n_draws} placebo draws`}
+      >
+        Robustness
+      </Head>
       <p className="note">{sentence(r.note)}</p>
       <div className="scroll" tabIndex={0} role="region" aria-label="Robustness table">
         <table className="wide">
@@ -470,7 +549,7 @@ function RobustnessSection({ r }: { r: Robustness }) {
 function Models({ d }: { d: Data }) {
   return (
     <section aria-labelledby="models-h">
-      <h2 id="models-h">What is being compared</h2>
+      <Head id="models-h">What is being compared</Head>
       <dl>
         <dt>dl</dt>
         <dd>
@@ -498,12 +577,18 @@ export function App() {
   return (
     <>
       <header>
-        <h1>Container carrier nowcast</h1>
+        <p className="kicker">Container shipping equities</p>
+        <h1>Freight-implied earnings</h1>
         <p className="lede">
-          Can a public freight price index predict container carrier revenue
-          before the earnings release?
+          Can a public freight index, read a week before results, tell you what
+          Maersk, Hapag-Lloyd, COSCO and ZIM are about to report?{" "}
+          {data.accuracy.revenue.models.dl.pooled.mape >
+          data.accuracy.revenue.models.naive.pooled.mape
+            ? "Out of sample, it can't."
+            : "Out of sample, it can."}
         </p>
-        <Finding d={data} />
+        <Verdict d={data} />
+        <Manifest d={data} />
       </header>
       <main>
         <Models d={data} />
@@ -520,15 +605,14 @@ export function App() {
       </main>
       <footer>
         <p>
-          Code and method:{" "}
-          <a href={REPO}>github.com/lukaadzic/freight-implied-earnings</a>.
+          Built by <a href="https://github.com/lukaadzic">Luka Adzic</a>. Code,
+          data and method: <a href={REPO}>{REPO.replace("https://", "")}</a>.
         </p>
         <p>
-          Data: company filings (revenue and volume), BLS producer price index
-          for deep-sea freight via FRED and ALFRED (first-release vintages), Yahoo
-          Finance prices.
+          Data: company filings for revenue and volume, the BLS producer price
+          index for deep-sea freight via FRED and ALFRED, Yahoo Finance prices.
+          Not investment advice.
         </p>
-        <p>Not investment advice.</p>
       </footer>
     </>
   );

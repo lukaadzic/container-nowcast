@@ -1,4 +1,4 @@
-"""Write dashboard/public/data.json from research/data/derived. Run from the repo root."""
+"""Write dashboard/src/data.json from research/data/derived. Run from the repo root."""
 
 import json
 import math
@@ -8,7 +8,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 DERIVED = ROOT / "research" / "data" / "derived"
-OUT = ROOT / "dashboard" / "public" / "data.json"
+OUT = ROOT / "dashboard" / "src" / "data.json"
 MODELS = ("dl", "naive", "seasonal")
 
 

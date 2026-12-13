@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Chart, type Series } from "./Chart";
+import raw from "./data.json";
 import {
   carrierName,
   configLabel,
@@ -491,17 +492,9 @@ function Models({ d }: { d: Data }) {
   );
 }
 
+const data = raw as unknown as Data;
+
 export function App() {
-  const [data, setData] = useState<Data | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    fetch("/data.json")
-      .then((r) => (r.ok ? (r.json() as Promise<Data>) : Promise.reject(r.status)))
-      .then(setData)
-      .catch(() => setFailed(true));
-  }, []);
-
   return (
     <>
       <header>
@@ -510,26 +503,20 @@ export function App() {
           Can a public freight price index predict container carrier revenue
           before the earnings release?
         </p>
-        {data && <Finding d={data} />}
+        <Finding d={data} />
       </header>
       <main>
-        {failed && <p role="alert">Could not load data.json.</p>}
-        {!data && !failed && <p className="note">Loading results.</p>}
-        {data && (
-          <>
-            <Models d={data} />
-            <CarrierSection d={data} />
-            <AccuracySection d={data} />
-            <BacktestSection
-              b={data.backtest}
-              cutoffDays={
-                data.robustness?.configs.find((c) => c.name === "headline")
-                  ?.cutoff_days ?? null
-              }
-            />
-            {data.robustness && <RobustnessSection r={data.robustness} />}
-          </>
-        )}
+        <Models d={data} />
+        <CarrierSection d={data} />
+        <AccuracySection d={data} />
+        <BacktestSection
+          b={data.backtest}
+          cutoffDays={
+            data.robustness?.configs.find((c) => c.name === "headline")
+              ?.cutoff_days ?? null
+          }
+        />
+        {data.robustness && <RobustnessSection r={data.robustness} />}
       </main>
       <footer>
         <p>

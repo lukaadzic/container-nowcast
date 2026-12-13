@@ -35,19 +35,6 @@ body {
   color: var(--fg);
   font: 16px/1.55 var(--font);
   -webkit-text-size-adjust: 100%;
-  animation: fade 0.25s ease-out;
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body {
-    animation: none;
-  }
 }
 
 #root {

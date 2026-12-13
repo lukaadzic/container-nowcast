@@ -4,7 +4,7 @@
 
 ```
 uv sync
-pre-commit install
+uvx pre-commit install
 make lint
 make test
 ```
@@ -28,7 +28,7 @@ carrier, fiscal_period_end, report_date, revenue_basis, revenue_local, ebit_loca
 - Every row links to the filing it came from in `source_url`.
 - Enter figures as first reported, not as restated later.
 - If a figure isn't disclosed, leave it empty. Don't estimate it.
-- `report_date` is the date the filing was published.
+- `report_date` is the date the quarter's results were first made public, usually the results announcement.
 
 Check `docs/decisions.md` first. Some carriers are excluded on purpose, with a reason.
 

@@ -1,106 +1,6 @@
 {
-  "configs": {
-    "cutoff_1": {
-      "boot_high": 0.0017603987455030291,
-      "boot_low": -0.018452113257801467,
-      "cutoff_days": 1,
-      "dm_p_dl_vs_naive": 3.109307014778153e-05,
-      "dm_p_dl_vs_seasonal": 0.5944238562693253,
-      "group": "cutoff",
-      "hit_rate": 0.4069767441860465,
-      "max_lag_periods": 6,
-      "mean_net_ret": -0.008518165339099465,
-      "n_quarters": 37,
-      "n_trades": 86,
-      "name": "cutoff_1",
-      "rate_mape": {
-        "dl": 35.258553429234425,
-        "naive": 12.758991765701014,
-        "seasonal": 37.04815712918038
-      },
-      "revenue_mape": {
-        "dl": 35.72590805220992,
-        "naive": 13.76625468585903,
-        "seasonal": 39.61860533748068
-      },
-      "t_stat_net_ret": -1.639337538289779
-    },
-    "cutoff_10": {
-      "boot_high": 0.017894905721634772,
-      "boot_low": -0.020973927234064094,
-      "cutoff_days": 10,
-      "dm_p_dl_vs_naive": 2.312176428198754e-05,
-      "dm_p_dl_vs_seasonal": 0.6371692291698642,
-      "group": "cutoff",
-      "hit_rate": 0.5,
-      "max_lag_periods": 6,
-      "mean_net_ret": -0.0028383327716960936,
-      "n_quarters": 37,
-      "n_trades": 86,
-      "name": "cutoff_10",
-      "rate_mape": {
-        "dl": 35.638258981978446,
-        "naive": 12.758991765701014,
-        "seasonal": 37.04815712918038
-      },
-      "revenue_mape": {
-        "dl": 36.09078081809457,
-        "naive": 13.76625468585903,
-        "seasonal": 39.61860533748068
-      },
-      "t_stat_net_ret": -0.2812046547575549
-    },
-    "cutoff_2": {
-      "boot_high": 0.024369368197457244,
-      "boot_low": -0.0029521830375218985,
-      "cutoff_days": 2,
-      "dm_p_dl_vs_naive": 2.9304713654087796e-05,
-      "dm_p_dl_vs_seasonal": 0.5921744792096768,
-      "group": "cutoff",
-      "hit_rate": 0.5116279069767442,
-      "max_lag_periods": 6,
-      "mean_net_ret": 0.009732186614316546,
-      "n_quarters": 37,
-      "n_trades": 86,
-      "name": "cutoff_2",
-      "rate_mape": {
-        "dl": 35.075705977153795,
-        "naive": 12.758991765701014,
-        "seasonal": 37.04815712918038
-      },
-      "revenue_mape": {
-        "dl": 35.65066180456939,
-        "naive": 13.76625468585903,
-        "seasonal": 39.61860533748068
-      },
-      "t_stat_net_ret": 1.3876971456925344
-    },
-    "ex_2020_2022": {
-      "boot_high": 0.023044153153167435,
-      "boot_low": -0.015565285225413556,
-      "cutoff_days": 5,
-      "dm_p_dl_vs_naive": 0.00022878339468653905,
-      "dm_p_dl_vs_seasonal": 0.5382321899255658,
-      "group": "sample",
-      "hit_rate": 0.5076923076923077,
-      "max_lag_periods": 6,
-      "mean_net_ret": 0.002192005067833711,
-      "n_quarters": 25,
-      "n_trades": 65,
-      "name": "ex_2020_2022",
-      "rate_mape": {
-        "dl": 36.960638665868466,
-        "naive": 12.32427687733545,
-        "seasonal": 38.80504715040103
-      },
-      "revenue_mape": {
-        "dl": 36.447678398955,
-        "naive": 13.22364800590749,
-        "seasonal": 41.93402378284875
-      },
-      "t_stat_net_ret": 0.21824337233503782
-    },
-    "headline": {
+  "configs": [
+    {
       "boot_high": 0.021264382464439235,
       "boot_low": -0.010814181021545466,
       "cutoff_days": 5,
@@ -125,7 +25,82 @@
       },
       "t_stat_net_ret": 0.4868485814120149
     },
-    "lags_3": {
+    {
+      "boot_high": 0.0017603987455030291,
+      "boot_low": -0.018452113257801467,
+      "cutoff_days": 1,
+      "dm_p_dl_vs_naive": 3.109307014778153e-05,
+      "dm_p_dl_vs_seasonal": 0.5944238562693253,
+      "group": "cutoff",
+      "hit_rate": 0.4069767441860465,
+      "max_lag_periods": 6,
+      "mean_net_ret": -0.008518165339099465,
+      "n_quarters": 37,
+      "n_trades": 86,
+      "name": "cutoff_1",
+      "rate_mape": {
+        "dl": 35.258553429234425,
+        "naive": 12.758991765701014,
+        "seasonal": 37.04815712918038
+      },
+      "revenue_mape": {
+        "dl": 35.72590805220992,
+        "naive": 13.76625468585903,
+        "seasonal": 39.61860533748068
+      },
+      "t_stat_net_ret": -1.639337538289779
+    },
+    {
+      "boot_high": 0.024369368197457244,
+      "boot_low": -0.0029521830375218985,
+      "cutoff_days": 2,
+      "dm_p_dl_vs_naive": 2.9304713654087796e-05,
+      "dm_p_dl_vs_seasonal": 0.5921744792096768,
+      "group": "cutoff",
+      "hit_rate": 0.5116279069767442,
+      "max_lag_periods": 6,
+      "mean_net_ret": 0.009732186614316546,
+      "n_quarters": 37,
+      "n_trades": 86,
+      "name": "cutoff_2",
+      "rate_mape": {
+        "dl": 35.075705977153795,
+        "naive": 12.758991765701014,
+        "seasonal": 37.04815712918038
+      },
+      "revenue_mape": {
+        "dl": 35.65066180456939,
+        "naive": 13.76625468585903,
+        "seasonal": 39.61860533748068
+      },
+      "t_stat_net_ret": 1.3876971456925344
+    },
+    {
+      "boot_high": 0.017894905721634772,
+      "boot_low": -0.020973927234064094,
+      "cutoff_days": 10,
+      "dm_p_dl_vs_naive": 2.312176428198754e-05,
+      "dm_p_dl_vs_seasonal": 0.6371692291698642,
+      "group": "cutoff",
+      "hit_rate": 0.5,
+      "max_lag_periods": 6,
+      "mean_net_ret": -0.0028383327716960936,
+      "n_quarters": 37,
+      "n_trades": 86,
+      "name": "cutoff_10",
+      "rate_mape": {
+        "dl": 35.638258981978446,
+        "naive": 12.758991765701014,
+        "seasonal": 37.04815712918038
+      },
+      "revenue_mape": {
+        "dl": 36.09078081809457,
+        "naive": 13.76625468585903,
+        "seasonal": 39.61860533748068
+      },
+      "t_stat_net_ret": -0.2812046547575549
+    },
+    {
       "boot_high": 0.016747071304357524,
       "boot_low": -0.014001312490200344,
       "cutoff_days": 5,
@@ -150,7 +125,7 @@
       },
       "t_stat_net_ret": -0.006493512741728524
     },
-    "lags_9": {
+    {
       "boot_high": 0.02648266673154274,
       "boot_low": -0.004850001712192533,
       "cutoff_days": 5,
@@ -175,7 +150,32 @@
       },
       "t_stat_net_ret": 1.252256795926341
     },
-    "leave_out_cosco": {
+    {
+      "boot_high": 0.023044153153167435,
+      "boot_low": -0.015565285225413556,
+      "cutoff_days": 5,
+      "dm_p_dl_vs_naive": 0.00022878339468653905,
+      "dm_p_dl_vs_seasonal": 0.5382321899255658,
+      "group": "sample",
+      "hit_rate": 0.5076923076923077,
+      "max_lag_periods": 6,
+      "mean_net_ret": 0.002192005067833711,
+      "n_quarters": 25,
+      "n_trades": 65,
+      "name": "ex_2020_2022",
+      "rate_mape": {
+        "dl": 36.960638665868466,
+        "naive": 12.32427687733545,
+        "seasonal": 38.80504715040103
+      },
+      "revenue_mape": {
+        "dl": 36.447678398955,
+        "naive": 13.22364800590749,
+        "seasonal": 41.93402378284875
+      },
+      "t_stat_net_ret": 0.21824337233503782
+    },
+    {
       "boot_high": 0.026870280900440868,
       "boot_low": -0.01414038039115262,
       "cutoff_days": 5,
@@ -200,7 +200,7 @@
       },
       "t_stat_net_ret": 0.4697715037449411
     },
-    "leave_out_hapag-lloyd": {
+    {
       "boot_high": 0.010900291423923318,
       "boot_low": -0.023943156532292693,
       "cutoff_days": 5,
@@ -225,7 +225,7 @@
       },
       "t_stat_net_ret": -0.811504413921322
     },
-    "leave_out_maersk": {
+    {
       "boot_high": 0.029530761338297323,
       "boot_low": -0.011205667172920212,
       "cutoff_days": 5,
@@ -250,7 +250,7 @@
       },
       "t_stat_net_ret": 0.7631749364960752
     },
-    "leave_out_zim": {
+    {
       "boot_high": 0.026325480318553956,
       "boot_low": -0.01049555837538121,
       "cutoff_days": 5,
@@ -275,7 +275,7 @@
       },
       "t_stat_net_ret": 0.7268706028517976
     }
-  },
+  ],
   "note": "out of sample, expanding window; configs fixed before results",
   "placebo": {
     "actual_dl_revenue_mape": 35.86092618874704,

@@ -51,6 +51,11 @@ def test_eur_uses_quarter_average(tmp_path):
     assert row["ebit_usd"] == pytest.approx(100e6 * 1.10)
 
 
+def test_quarter_ending_on_the_30th_excludes_previous_quarter_end(tmp_path):
+    row = load(tmp_path, Q2.replace("USD", "EUR")).iloc[0]
+    assert row["fx_rate"] == pytest.approx(9.0)
+
+
 def test_ffe_doubles_to_teu(tmp_path):
     assert load(tmp_path, OK.replace("TEU", "FFE")).loc[0, "volume_teu"] == 20
 

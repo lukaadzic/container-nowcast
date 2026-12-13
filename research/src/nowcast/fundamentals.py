@@ -54,8 +54,8 @@ def _check(path: Path, bad: pd.Series, message: str) -> None:
 
 
 def _quarter_average(fx: pd.DataFrame, currency: str, end: pd.Timestamp) -> float:
-    start = end - pd.DateOffset(months=3)
-    rates = fx.loc[(fx["currency"] == currency) & (fx["date"] > start) & (fx["date"] <= end)]
+    quarter = fx["date"].dt.to_period("Q") == end.to_period("Q")
+    rates = fx.loc[(fx["currency"] == currency) & quarter]
     if rates.empty:
         raise ValueError(f"no {currency} fx rates in the quarter ending {end.date()}")
     return float(rates["usd_per_unit"].mean())

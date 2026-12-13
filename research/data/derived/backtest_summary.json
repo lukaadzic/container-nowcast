@@ -5,34 +5,34 @@
     "window": "enter at first close after cutoff_date, exit at first close after report_date, vs equal-weight mean of the other carriers"
   },
   "boot_ci95_net_ret": {
-    "high": 0.021402673933690147,
-    "low": -0.01070302073071687,
+    "high": 0.02126436543002763,
+    "low": -0.010814206183188804,
     "n": 86,
     "n_boot": 10000,
     "seed": 0
   },
   "excess_on_signal": {
     "n": 86,
-    "p": 0.3032547253695964,
-    "slope": 0.021634470273101135,
-    "t": 1.0294788245016158
+    "p": 0.32441476147035175,
+    "slope": 0.020794534168353026,
+    "t": 0.9854262081191508
   },
   "hit_rate": {
     "n": 86,
-    "value": 0.5116279069767442
+    "value": 0.5232558139534884
   },
   "mean_gross_ret": {
     "n": 86,
-    "value": 0.009193760070848565
+    "value": 0.008984390065455528
   },
   "mean_net_ret": {
     "n": 86,
-    "value": 0.004193760070848566
+    "value": 0.003984390065455531
   },
   "n_quarters": 37,
   "n_trades": 86,
   "t_stat_net_ret": {
     "n": 86,
-    "value": 0.5072888784582926
+    "value": 0.4868477504649381
   }
 }

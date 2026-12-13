@@ -57,8 +57,8 @@ def readme_numbers(text):
 
 
 def test_every_readme_number_is_traceable():
-    docs = [json.loads((DERIVED / f).read_text()) for f in
-            ("accuracy.json", "backtest_summary.json", "robustness.json")]  # fmt: skip
+    files = ("accuracy.json", "backtest_summary.json", "robustness.json", "mechanism.json")
+    docs = [json.loads((DERIVED / f).read_text()) for f in files]
     assert len(docs[2]["configs"]) == 11
     pool = {abs(x) * k for d in docs for x in leaves(d) for k in (1, 100)}
     untraced = []

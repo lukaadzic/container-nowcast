@@ -17,7 +17,7 @@ The pre-earnings long/short trade on the nowcast surprise is not distinguishable
 
 One result is worth reading twice. When freight values are shuffled across months, `dl` gets more accurate: the middle 95% of 200 shuffles has revenue MAPE from 25% to 33%, against 35.9% on the real series. With uninformative inputs the model falls back to each carrier's average rate. Real freight levels pull it away from that and make it worse.
 
-My best guess at why is that the BLS deep-sea freight index mostly tracks contract rates. It lagged the spot boom of 2021 and 2022 and the fall after it, and the nowcast in the figure is a delayed copy of the actual series. I haven't tested this explanation. The weekly spot indices that would test it can't be redistributed (see Limits).
+That points at the index rather than the model. The nowcast in the figure looks like a delayed copy of the actual series, so I ran a second study on what the index actually measures. It's below.
 
 ## Results table
 
@@ -55,6 +55,21 @@ Backtest of the `dl` minus seasonal revenue surprise, with trades net of 25 bps 
 The [live dashboard](https://freight-implied-earnings.vercel.app) shows the same results by carrier and quarter.
 
 [![Dashboard screenshot](docs/dashboard.png)](https://freight-implied-earnings.vercel.app)
+
+## Why the index misleads
+
+I logged the second study's three tests, and what I expected from each, in [decisions](docs/decisions.md) before writing any of its code.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/lead-lag-dark.svg">
+  <img src="docs/figures/lead-lag-light.svg" alt="Bar chart of the correlation between the quarterly freight index change and carriers' revenue per TEU change at leads and lags from minus four to plus four quarters. The tallest bar, highlighted, is at minus one quarter: carriers move first and the index follows.">
+</picture>
+
+- **The index trails the carriers.** Changes in the freight index line up best with what the carriers reported one quarter earlier: a pooled correlation of 0.61, with a 95% interval of 0.43 to 0.76, and every carrier peaks at the same lag. When the index moves first, the link is weak. By the cutoff, the index mostly describes a quarter the carriers have already reported.
+- **A fair rematch still loses.** Predicting the change in revenue per TEU from last quarter's actual, instead of the level, cuts the error from 35.9% to 19.6%. Repeating last quarter is still better at 13.8% (Diebold-Mariano p = 0.009 over 37 quarters). Last quarter's actual is fresher news than the index.
+- **Pass-through speed doesn't separate the carriers.** I expected Maersk, with more volume on long contracts, to adjust slower than ZIM. The point estimates go that way, with half-lives of 5.0 and 3.6 quarters, but the standard errors are far too wide to call it. Hapag-Lloyd's rate is so persistent that its half-life can't be pinned down. The freight coefficient comes out negative for every carrier, which fits an index that follows rates rather than drives them.
+
+So the deep-sea freight PPI isn't a leading signal for these carriers. The flip side, whether carrier results nowcast the index, is the obvious next study.
 
 ## What's in here
 

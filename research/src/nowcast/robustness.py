@@ -106,12 +106,12 @@ def main() -> None:
     grid += [(f"lags_{k}", "lags", cutoff, k, {}) for k in (3, 9)]
     grid += [("ex_2020_2022", "sample", cutoff, lags, {"drop_years": BOOM_YEARS})]
     grid += [(f"leave_out_{c}", "leave_out", cutoff, lags, {"leave_out": c}) for c in CARRIERS]
-    configs = {}
+    configs = []
     for name, group, c, k, kwargs in grid:
         report, summary = run_config(c, k, funds, freight, prices, **kwargs)
-        configs[name] = _entry(name, group, c, k, report, summary)
+        configs.append(_entry(name, group, c, k, report, summary))
     check_headline(
-        configs["headline"],
+        configs[0],
         json.loads((config.DERIVED_DIR / "accuracy.json").read_text()),
         json.loads((config.DERIVED_DIR / "backtest_summary.json").read_text()),
     )
@@ -131,7 +131,7 @@ def main() -> None:
             )
         )
     lo, hi = np.percentile(np.array(draws), [2.5, 97.5], axis=0)
-    head = configs["headline"]
+    head = configs[0]
     placebo = {
         "n_draws": N_DRAWS,
         "seed": SEED,

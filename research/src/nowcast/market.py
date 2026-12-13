@@ -20,7 +20,7 @@ __all__ = [
     "load_prices",
 ]
 
-USER_AGENT = "container-nowcast-research/0.1"
+USER_AGENT = "freight-implied-earnings-research/0.1"
 TIMEOUT = 30
 
 # carrier -> (Yahoo symbol, quote currency)

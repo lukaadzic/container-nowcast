@@ -1,8 +1,8 @@
-# container-nowcast
+# Freight-implied earnings
 
-Nowcasts quarterly container carrier revenue from a freight price index published before earnings, then checks whether that nowcast beats simple baselines or pays as a pre-earnings trade.
+Can a public freight price index, read before results day, tell you what the listed container carriers are about to report, and can you trade it? This repo builds a point-in-time nowcast of Maersk, Hapag-Lloyd, COSCO and ZIM revenue, tests it out of sample against simple baselines, and backtests the surprise as a pre-earnings long/short trade.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/lukaadzic/container-nowcast/ci.yml?branch=main&style=flat)](https://github.com/lukaadzic/container-nowcast/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/lukaadzic/container-nowcast?style=flat)](LICENSE) [![Python](https://img.shields.io/badge/python-3.12-blue?style=flat)](https://www.python.org/) [![Dashboard](https://img.shields.io/badge/dashboard-open-blue?style=flat)](https://container-nowcast.vercel.app)
+[![CI](https://img.shields.io/github/actions/workflow/status/lukaadzic/freight-implied-earnings/ci.yml?branch=main&style=flat)](https://github.com/lukaadzic/freight-implied-earnings/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/lukaadzic/freight-implied-earnings?style=flat)](LICENSE) [![Python](https://img.shields.io/badge/python-3.12-blue?style=flat)](https://www.python.org/) [![Dashboard](https://img.shields.io/badge/dashboard-open-blue?style=flat)](https://freight-implied-earnings.vercel.app)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/nowcast-vs-actual-dark.svg">
@@ -52,9 +52,19 @@ Backtest of the `dl` minus seasonal revenue surprise, with trades net of 25 bps 
   <img src="docs/figures/backtest-light.svg" alt="Cumulative net return of the pre-earnings long/short trades, with a bootstrap 95 percent band that contains zero.">
 </picture>
 
-The [live dashboard](https://container-nowcast.vercel.app) shows the same results by carrier and quarter.
+The [live dashboard](https://freight-implied-earnings.vercel.app) shows the same results by carrier and quarter.
 
-[![Dashboard screenshot](docs/dashboard.png)](https://container-nowcast.vercel.app)
+[![Dashboard screenshot](docs/dashboard.png)](https://freight-implied-earnings.vercel.app)
+
+## What's in here
+
+- **Point-in-time data.** Every feature joins on the date it was published, using ALFRED first-release vintages, so no revised or future number reaches a forecast. See [panel.py](research/src/nowcast/panel.py).
+- **Hand-checked fundamentals.** Revenue and volume entered from primary filings (EDGAR, HKEXnews, ESEF, company reports), with a source URL on every row. See [research/data/fundamentals](research/data/fundamentals/).
+- **Out-of-sample testing.** Expanding-window ridge models against naive and seasonal baselines, with Diebold-Mariano tests and the Harvey-Leybourne-Newbold correction. See [model.py](research/src/nowcast/model.py) and [evaluate.py](research/src/nowcast/evaluate.py).
+- **Event backtest.** Pre-earnings trades on each listing's own exchange calendar, hedged against a peer basket, net of costs, with quarter-clustered errors and a block bootstrap. See [backtest.py](research/src/nowcast/backtest.py).
+- **Parameters fixed up front.** Every choice is logged with its reason before results were seen, then stress-tested with a robustness grid and a shuffled-freight placebo. See [decisions.md](docs/decisions.md) and [robustness.py](research/src/nowcast/robustness.py).
+- **The shipping details.** Contract versus spot pricing, TEU versus FFE reporting, COSCO's group revenue and its OOCL consolidation, and ZIM's takeover breaking the peer basket are all handled in the data, not ignored.
+- **Dashboard.** React and TypeScript on Vercel, built from the same derived files as this README. See [dashboard](dashboard/).
 
 ## Pipeline
 
@@ -129,6 +139,10 @@ Across all 11 configurations, `dl` is less accurate than naive in every one, wit
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). There are three ways in: add a carrier, add a freight index, or add a robustness check.
+
+## Author
+
+Built by Luka Adzic. More work on [GitHub](https://github.com/lukaadzic).
 
 ## Citation
 

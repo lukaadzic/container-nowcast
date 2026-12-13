@@ -214,7 +214,7 @@ def social_preview(data, path):
     c = THEMES["light"]
     fig = Figure(figsize=(12.8, 6.4), dpi=100)
     fig.patch.set_facecolor(c["bg"])
-    fig.text(0.05, 0.9, "container-nowcast", fontsize=34, fontweight="bold", color=c["ink"],
+    fig.text(0.05, 0.9, "freight-implied-earnings", fontsize=34, fontweight="bold", color=c["ink"],
              va="top")  # fmt: skip
     fig.text(0.05, 0.775, "Nowcasting container carriers' revenue from public freight data",
              fontsize=16, color=c["muted"], va="top")  # fmt: skip

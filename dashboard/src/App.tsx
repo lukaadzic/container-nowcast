@@ -23,7 +23,7 @@ import type {
   Robustness,
 } from "./types";
 
-const REPO = "https://github.com/lukaadzic/container-nowcast";
+const REPO = "https://github.com/lukaadzic/freight-implied-earnings";
 const MODELS: Model[] = ["naive", "seasonal", "dl"];
 const MODEL_LABEL: Record<Model, string> = {
   naive: "naive",
@@ -521,7 +521,7 @@ export function App() {
       <footer>
         <p>
           Code and method:{" "}
-          <a href={REPO}>github.com/lukaadzic/container-nowcast</a>.
+          <a href={REPO}>github.com/lukaadzic/freight-implied-earnings</a>.
         </p>
         <p>
           Data: company filings (revenue and volume), BLS producer price index

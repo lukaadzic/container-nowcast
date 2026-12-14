@@ -10,14 +10,6 @@ export const sentence = (s: string) =>
 
 export const carrierName = (id: string) => NAMES[id] ?? id;
 
-const TICKERS: Record<string, string> = {
-  cosco: "HKEX: 1919",
-  "hapag-lloyd": "ETR: HLAG",
-  maersk: "CPH: MAERSK B",
-  zim: "NYSE: ZIM",
-};
-
-export const ticker = (id: string) => TICKERS[id] ?? "";
 
 const MINUS = "−";
 const signed = (s: string, x: number) => (x < 0 ? MINUS : "") + s;

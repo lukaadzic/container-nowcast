@@ -1,5 +1,6 @@
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { Chart, type Series } from "./Chart";
+import { LagExplorer } from "./LagExplorer";
 import raw from "./data.json";
 import {
   carrierName,
@@ -12,7 +13,6 @@ import {
   pText,
   pval,
   sentence,
-  ticker,
 } from "./format";
 import type {
   Backtest,
@@ -40,81 +40,37 @@ const SERIES_NAME: Record<Model, string> = {
 
 const lowest = (values: number[]) => Math.min(...values);
 
-/* ---------- masthead ---------- */
+/* ---------- opening ---------- */
 
-function Verdict({ d }: { d: Data }) {
+function Argument({ d }: { d: Data }) {
   const rev = d.accuracy.revenue;
   const m = (k: Model) => rev.models[k].pooled.mape;
   const dm = rev.dm.naive.pooled;
   const bt = d.backtest;
-  const { low, high } = bt.boot_ci95_net_ret;
-  const configs = d.robustness?.configs ?? [];
-  const naiveWins = configs.filter(
-    (c) => c.revenue_mape.dl > c.revenue_mape.naive,
-  ).length;
-  return (
-    <div className="verdict">
-      <div>
-        <p className="label">Revenue error, freight model</p>
-        <p className="big accent">{pct(m("dl"))}</p>
-        <p className="sub">
-          against {pct(m("naive"))} for repeating last quarter. Diebold-Mariano{" "}
-          {pText(dm.p_value)}, {dm.n} quarters.
-        </p>
-      </div>
-      <div>
-        <p className="label">Pre-earnings trade, net</p>
-        <p className="big">{frac(bt.mean_net_ret.value)}</p>
-        <p className="sub">
-          mean per trade over {bt.n_trades} trades. 95% interval {frac(low)} to{" "}
-          {frac(high)}.
-        </p>
-      </div>
-      {configs.length > 0 && (
-        <div>
-          <p className="label">Robustness</p>
-          <p className="big">
-            {naiveWins}/{configs.length}
-          </p>
-          <p className="sub">specifications where last quarter still wins.</p>
-        </div>
-      )}
-    </div>
+  const pooled = d.mechanism.lead_lag.by_k.pooled;
+  const peak = Object.keys(pooled).reduce((x, y) =>
+    pooled[y].corr > pooled[x].corr ? y : x,
   );
-}
-
-function Manifest({ d }: { d: Data }) {
-  const cutoff = d.robustness?.configs.find((c) => c.name === "headline")
-    ?.cutoff_days;
-  const rows: [string, ReactNode][] = [
-    [
-      "Carriers",
-      d.sample.carriers.map((id, i) => (
-        <span key={id}>
-          {i > 0 && " · "}
-          {carrierName(id)} <span className="ticker">{ticker(id)}</span>
-        </span>
-      )),
-    ],
-    [
-      "Sample",
-      `${month(d.sample.first_fiscal_period_end)} to ${month(d.sample.last_fiscal_period_end)}, ${d.sample.n} carrier-quarters`,
-    ],
-    ["Input", "BLS deep-sea freight PPI, first-release vintages"],
-    ...(cutoff != null
-      ? [["Cutoff", `${cutoff} trading days before results`] as [string, ReactNode]]
-      : []),
-    ["Costs", `${d.backtest.assumptions.cost_bps_per_side} bps per side`],
-  ];
+  const p = pooled[peak];
   return (
-    <dl className="manifest">
-      {rows.map(([k, v]) => (
-        <div key={k}>
-          <dt>{k}</dt>
-          <dd>{v}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className="argument">
+      <p>
+        <strong>The nowcast loses to doing nothing.</strong> Its revenue error is{" "}
+        {pct(m("dl"))}, against {pct(m("naive"))} for repeating last quarter
+        (Diebold-Mariano {pText(dm.p_value)}, {dm.n} quarters).
+      </p>
+      <p>
+        <strong>Because the index trails.</strong> Across all carriers, its
+        changes match what carriers reported {Math.abs(Number(peak))} quarter
+        earlier best: r = {num(p.corr, 2)}, 95% interval {num(p.low, 2)} to{" "}
+        {num(p.high, 2)}.
+      </p>
+      <p>
+        <strong>So there is no trade.</strong> {bt.n_trades} pre-earnings trades
+        made {frac(bt.mean_net_ret.value)} each after costs, with a 95% interval
+        of {frac(bt.boot_ci95_net_ret.low)} to {frac(bt.boot_ci95_net_ret.high)}.
+      </p>
+    </div>
   );
 }
 
@@ -177,7 +133,6 @@ function CarrierSection({ d }: { d: Data }) {
             onClick={() => setId(x.id)}
           >
             {carrierName(x.id)}
-            <span className="ticker">{ticker(x.id)}</span>
           </button>
         ))}
       </div>
@@ -660,18 +615,16 @@ export function App() {
   return (
     <>
       <header>
-        <p className="kicker">Container shipping equities</p>
         <h1>Freight-implied earnings</h1>
         <p className="lede">
-          Can a public freight index, read a week before results, tell you what
-          Maersk, Hapag-Lloyd, COSCO and ZIM will report? Point in time, it
-          does {worseThanNaive ? "worse" : "better"} than repeating last quarter
-          {scrambledBetter &&
-            ", and scrambling the index makes it better. That second fact is the interesting one"}
-          .
+          A public freight index should tell you what Maersk, Hapag-Lloyd, COSCO
+          and ZIM are about to report. Point in time, it does{" "}
+          {worseThanNaive ? "worse" : "better"} than repeating last quarter
+          {scrambledBetter && ", and scrambling the index makes it better"}.
+          Slide the index to see why.
         </p>
-        <Verdict d={data} />
-        <Manifest d={data} />
+        <LagExplorer d={data} />
+        <Argument d={data} />
       </header>
       <main>
         <Models d={data} />

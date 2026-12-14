@@ -107,6 +107,7 @@ export interface Corr {
 }
 
 export interface Mechanism {
+  freight_by_quarter: Record<string, number>;
   lead_lag: { by_k: Record<string, Record<string, Corr>> };
   pass_through: {
     by_carrier: Record<

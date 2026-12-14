@@ -11,7 +11,14 @@ from nowcast import freight as freight_data
 from nowcast.evaluate import KEYS, evaluate
 from nowcast.model import GROUP, _information_set, _ridge_predict
 
-__all__ = ["dl_chg", "lead_lag", "pass_through", "quarterly_series", "rematch"]
+__all__ = [
+    "dl_chg",
+    "freight_by_quarter",
+    "lead_lag",
+    "pass_through",
+    "quarterly_series",
+    "rematch",
+]
 
 KS = range(-4, 5)
 N_BOOT = 2_000
@@ -42,6 +49,14 @@ def quarterly_series(panel: pd.DataFrame, freight: pd.DataFrame) -> pd.DataFrame
     df["d_rate"] = (df["log_rate"] - prev["log_rate"]).where(consecutive)
     df["prev_log_rate"] = prev["log_rate"].where(consecutive)
     return df
+
+
+def freight_by_quarter(freight: pd.DataFrame) -> dict:
+    """Quarterly mean of the first-release monthly index, complete calendar quarters only."""
+    f = freight[freight["index_id"] == freight_data.DEFAULT_SERIES[0]]
+    q = f.set_index("obs_date")["value"].resample("QE").agg(["mean", "count"])
+    q = q[q["count"] == 3]["mean"]
+    return {d.strftime("%Y-%m-%d"): round(float(v), 2) for d, v in q.items()}
 
 
 def _corr_ci(pairs: pd.DataFrame) -> dict:
@@ -173,9 +188,11 @@ def rematch(panel: pd.DataFrame, headline: pd.DataFrame) -> dict:
 
 if __name__ == "__main__":
     panel = pd.read_parquet(config.DERIVED_DIR / "panel.parquet")
-    series = quarterly_series(panel, freight_data.load_freight())
+    freight = freight_data.load_freight()
+    series = quarterly_series(panel, freight)
     headline = pd.read_parquet(config.DERIVED_DIR / "nowcasts.parquet")
     out = {
+        "freight_by_quarter": freight_by_quarter(freight),
         "lead_lag": {
             "by_k": lead_lag(series),
             "note": "Correlation of the freight change at quarter t with the carrier rate-per-TEU "
